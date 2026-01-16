@@ -1,0 +1,42 @@
+/*
+ * table.scss
+ */
+// tableセクションのスタイルを行う
+@use "../foundation/common" as *;
+
+.c-table {
+  // variables
+  --m-head-font-size: 18px;
+  --m-head-color: var(--color-text);
+  --m-head-bg-color: #f6f4f4;
+  --m-data-font-size: 18px;
+  --m-data-color: var(--color-text);
+  --m-data-bg-color: #ffffff;
+  --m-border-color: #e6e5e5;
+
+  // property
+  width: 100%;
+}
+
+// element
+.c-table__data {
+  @include text-setting("main", var(--m-data-font-size), "regular", inherit, var(--m-data-color));
+  background-color: var(--m-data-bg-color);
+  padding: 1em 1.5em;
+}
+
+.c-table__head {
+  @include text-setting("main", var(--m-head-font-size), "bold", inherit, var(--m-head-color));
+  background-color: var(--m-head-bg-color);
+  padding: 1em 1.5em;
+}
+
+// modifier
+.c-table[data-type="border"] {
+  .c-table__data {
+    border: 1px solid var(--m-border-color);
+  }
+  .c-table__head {
+    border: 1px solid var(--m-border-color);
+  }
+}

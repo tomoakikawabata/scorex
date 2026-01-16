@@ -1,0 +1,70 @@
+/*
+ * faq.scss
+ */
+// faqセクションのスタイルを行う
+@use "../foundation/common" as *;
+
+.c-faq {
+  // variables
+  --m-q-icon: "Q";
+  --m-a-icon: "A";
+  --m-q-icon-color: var(--color-base);
+  --m-a-icon-color: var(--color-primary);
+  --m-q-font-size: clamp(32px / 2, calc(32px / 2 + ((32 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 32px);;
+  --m-a-font-size: clamp(28px / 2, calc(28px / 2 + ((28 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 28px);;
+  --m-q-color: var(--color-base);
+  --m-a-color: var(--color-text);
+  --m-q-bg-color: var(--color-primary);
+  --m-a-bg-color: var(--color-base);
+
+  // property
+
+  @include responsive("pc") {
+    --m-q-font-size: 24px;
+    --m-a-font-size: 20px;
+  }
+}
+
+// element
+.c-faq > * {
+  background-color: var(--faq-bg-color);
+  padding-block: vw(10);
+  padding-inline: vw(36) vw(40);
+  position: relative;
+  @include text-setting("main", var(--faq-font-size), "bold", inherit, var(--faq-color));
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: vw(26);
+
+  @include responsive("pc") {
+    font-weight: 500;
+    padding-block: 8px;
+  }
+
+  &::before {
+    content: var(--faq-icon);
+    @include text-setting("sub", vw(32), "medium", inherit, var(--faq-icon-color));
+    @include responsive("pc") {
+      font-size:30px;
+      line-height: 1.2;
+    }
+  }
+  &:first-child {
+    --faq-font-size: var(--m-q-font-size);
+    --faq-color: var(--m-q-color);
+    --faq-bg-color: var(--m-q-bg-color);
+    --faq-icon: var(--m-q-icon);
+    --faq-icon-color: var(--m-q-icon-color);
+  }
+  &:last-child {
+    --faq-font-size: var(--m-a-font-size);
+    --faq-color: var(--m-a-color);
+    --faq-bg-color: var(--m-a-bg-color);
+    --faq-icon: var(--m-a-icon);
+    --faq-icon-color: var(--m-a-icon-color);
+    padding-block-end: 0;
+    --m-padding-unit: clamp(20px / 2, calc(20px / 2 + ((20 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 20px) 0;
+  }
+}

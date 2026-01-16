@@ -1,0 +1,15 @@
+/*
+ * c-title.scss
+ */
+// c-titleのスタイルを行う
+@use "../foundation/common" as *;
+
+.c-text {
+  // variables
+  --m-font-size: var(--font-size-m);
+  --m-color: var(--color-text);
+
+  // property
+  @include text-setting("main", var(--m-font-size), "regular", 1.8, var(--m-color));
+  text-align: left;
+}

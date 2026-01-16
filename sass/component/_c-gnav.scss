@@ -1,0 +1,133 @@
+/*
+ * gnav.scss
+ */
+// グローバルナビゲーション領域のスタイルを行う
+@use "../foundation/common" as *;
+
+.c-gnav {
+  // variables
+  --m-color: var(--color-text);
+  --m-font-size: clamp(38px / 2, calc(38px / 2 + ((38 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 38px);
+  --m-element-gap: 20px;
+
+  // property
+  display: none;
+  opacity: 0;
+
+  @include responsive("pc") {
+    display: var(--gnav-display, none);
+    opacity: 1;
+    --m-font-size: 14px;
+  }
+}
+
+// element
+.c-gnav.panelactive {
+  display: flex;
+  position: fixed;
+
+
+  top: var(--layout-header-height);
+  right: 0;
+  width: 100%;
+  height: calc(100% - var(--layout-header-height));
+  z-index: 1;
+  background-color: var(--color-base);
+  flex-direction: column;
+  animation: fadein 0.6s forwards 0s;
+  padding-block: vw(10);
+
+}
+
+.c-gnav__pages {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--m-element-gap);
+  height: auto;
+  padding-inline: vw(80);
+  overflow-y: auto;
+
+  @include responsive("pc") {
+    padding-inline: 50px 10px;
+    padding-block: 30px;
+  }
+}
+
+.c-gnav__menu {
+  @include text-setting("main", var(--m-font-size), "regular", inherit, var(--m-color));
+  text-align: left;
+  position: relative;
+
+  a {
+    display: block;
+    width: 100%;
+    padding-block: vw(40);
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--color-contrast)
+  }
+
+
+
+  @include responsive("pc") {
+    // アクティブ状態の黒丸アイコン
+    &:hover {
+      font-weight: 700;
+    }
+    &.active::before {
+      content: "";
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      background-color: #ff8414;
+      border-radius: 50%;
+      opacity: 1;
+      transition: opacity 0.3s ease-in-out;
+    }
+    font-weight: 500;
+    &.active {
+      font-weight: 700;
+    }
+    a {
+      padding-block: 10px;
+    }
+    &:not(:last-child) {
+      border-bottom: none;
+    }
+
+    // PC版でのアクティブ状態の黒丸アイコン
+    &.active::before {
+      left: -15px;
+      width: 8px;
+      height: 8px;
+    }
+  }
+}
+
+.c-gnav__icons {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-gnav__icon {}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// bodyのスクロール制御
+body:has(.c-gnav.panelactive) {
+  overflow: hidden;
+}

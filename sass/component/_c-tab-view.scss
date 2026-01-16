@@ -1,0 +1,77 @@
+/*
+ * c-tab-view.scss
+ */
+// c-tab-viewのスタイルを行う
+@use "../foundation/common" as *;
+
+/*
+  <div class="tab-view">
+    <ul class="tab-view__tab">
+      <li data-current="true"></li>
+      <li></li>
+    </ul>
+    <ul class="tab-view__content">
+      <li data-current="true"></li>
+      <li></li>
+    </ul>
+  </div>
+*/
+.c-tab-view {
+  // variables
+  --m-bg-color: var(--color-bg-secondary);
+  --m-bg-color-active: var(--color-bg-tertiary);
+  --m-color: var(--color-text);
+  --m-color-active: var(--color-text);
+
+  // property
+  width: 100%;
+
+  // タブエリア
+  &__tab {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  &__tab li {
+    width: fit-content;
+    padding-block: var(--space-preset-xs);
+    padding-inline: var(--space-preset-m);
+    background-color: var(--m-bg-color);
+    cursor: pointer;
+    text-align: center;
+
+    &[data-current="true"] {
+      background-color: var(--m-bg-color-active);
+      font-weight: 700;
+      cursor: default;
+    }
+  }
+
+  // コンテンツエリア
+  &__content {
+    position: relative;
+    transition: height 0.3s ease-out;
+  }
+
+  &__content li {
+    background-color: var(--m-bg-color-active);
+    position: relative;
+    top: 0;
+    left: 0;
+    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+
+    // 個別のスタイル
+    padding-block: var(--space-preset-m);
+    padding-inline: var(--space-preset-m);
+
+    &[data-current="true"] {
+      display: block;
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

@@ -1,0 +1,53 @@
+/*
+ * logo.scss
+ */
+// ロゴ領域のスタイルを行う
+@use "../foundation/common" as *;
+
+.c-logo {
+  // variables
+  --m-height: 40px; /* 高さでサイズを決める */
+
+  // property
+  height: var(--m-height);
+
+  // modifier
+  &[data-type*="header"] {
+    --m-height: 100%;
+  }
+  &[data-type*="footer"] {
+  }
+
+  // responsive
+  @include responsive("pc") {
+    // --m-height: 50px;
+  }
+}
+
+// element
+.c-logo__image {
+  display: block;
+  position: relative;
+  height: 100%;
+
+  img {
+    width: auto;
+    height: 100%;
+  }
+}
+
+.l-header[data-type*="floating"] {
+  .c-logo {
+    display: none;
+    background-color: var(--color-bg-header);
+    padding-inline: 30px;
+    padding-block: 15px;
+
+    .c-logo__image {
+      img {
+        width: 100%;
+
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+/*
+ * c-breadcrumbs.scss
+ */
+// パンくずリスト領域のスタイルを行う
+@use "../foundation/common" as *;
+
+.c-breadcrumbs {
+  // variables
+  --m-font-size: var(--font-size-s);
+  --m-color: var(--color-text);
+  --m-separator: ">";
+  --m-padding-block: var(--space-preset-xs);
+  --m-padding-inline: var(--content-padding-inline);
+
+  // property
+  @include text-setting("main", var(--m-font-size), "regular", inherit, var(--m-color));
+  padding-inline: var(--m-padding-inline);
+  padding-block: var(--m-padding-block);
+
+  // responsive
+}
+
+// element
+.c-breadcrumbs ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.3em 1em;
+}
+
+.c-breadcrumbs ul > li {
+  position: relative;
+
+  &:not(:first-child) {
+    padding-inline-start: 1.2em;
+
+    &::before {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      margin: auto;
+      color: var(--m-color);
+      content: var(--m-separator);
+    }
+  }
+}

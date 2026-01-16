@@ -1,0 +1,96 @@
+/*==================================================
+スライダーのためのcss
+https://glidejs.com/
+===================================*/
+@use "../foundation/common" as *;
+
+.c-slider {
+  // variables
+  --m-bullet-color: var(--color-gray);
+  --m-bullet-color-active: var(--color-primary-pale1);
+  --m-bullet-size: 0.7em;
+  --m-arrow-color: var(--color-contrast);
+  --m-arrow-size: 3em;
+  --m-icon-arrow-right: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="8,4 16,12 8,20" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center;
+  --m-icon-arrow-left: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><polyline points="16,4 8,12 16,20" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center;
+  --m-content-gap: 2em;
+
+  //
+  padding-block: vw(20) vw(90);
+  width: vw(520);
+  max-width: 750px;
+  margin-inline: auto;
+  overflow: visible;
+
+  // element
+  @include responsive("pc") {
+    overflow: hidden;
+    padding-block: 10px 50px;
+    width: 1180px;
+    width: auto;
+    max-width: 1156px;
+    margin-inline-start: 210px;
+  }
+  @include responsive("tab") {
+    width: auto;
+    margin-inline-start: 210px;
+  }
+  @include responsive("large") {
+    margin-inline: auto;
+  }
+}
+.p-thanks__voice .c-slider {
+  @include responsive("pc") {
+    margin-inline: auto;
+  }
+}
+.c-slider__item {
+  box-shadow: 2px 2px 10px 0 rgba(0, 0, 0, 0.1);
+}
+.swiper {
+  --swiper-pagination-bottom: 0;
+  --swiper-pagination-color: var(--color-primary-pale1);
+  --swiper-pagination-bullet-size: clamp(25px / 2, calc(25px / 2 + ((25 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 25px);;
+  --swiper-pagination-bullet-horizontal-gap: clamp(15px / 2, calc(15px / 2 + ((15 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 15px);;
+  --swiper-navigation-top-offset: 37%;
+  @include responsive("pc") {
+    --swiper-pagination-bullet-size: 12px;
+    --swiper-navigation-top-offset: 38%;
+  }
+}
+
+.swiper-wrapper {
+  transform: translate3d(0, 0, 0);
+  display: flex;
+  flex-direction: row;
+}
+.swiper-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  height: auto;
+}
+
+.swiper-button-next, .swiper-button-prev {
+  width: vw(96);
+  height: vw(96);
+  --swiper-navigation-sides-offset: calc(-1 * clamp(108px / 2, calc(108px / 2 + ((108 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 108px));
+
+  @include responsive("pc") {
+    width: 40px;
+    height: 40px;
+    --swiper-navigation-sides-offset: 20px;
+  }
+}
+.swiper-button-next:after, .swiper-button-prev:after {
+  content: "";
+  background-image: url(../image/c-slider-button-prev.webp);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  width: 100%;
+  height: 100%;
+}
+.swiper-button-next {
+  scale: -1 1;
+}

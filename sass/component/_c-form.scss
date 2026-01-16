@@ -1,0 +1,330 @@
+/*
+ * form.scss
+ */
+// form領域のスタイルを行う
+@use "../foundation/common" as *;
+
+.c-form {
+  // variables
+  --form-list-gap: clamp(30px / 2, calc(30px / 2 + ((30 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 30px);;
+  --form-main-bg-color: #f6f4f4;
+  --form-item-font-size: clamp(29px / 2, calc(29px / 2 + ((29 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 29px);;
+  --form-item-label-width: 25%;
+  --form-input-font-size: clamp(30px / 2, calc(30px / 2 + ((30 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 30px);;
+
+  @include responsive("pc") {
+    --form-item-font-size: 15px;
+  }
+  // property
+
+  fieldset {
+    display: contents;
+  }
+
+  label,
+  legend {
+    display: inline-block;
+    @include text-setting("main", var(--form-item-font-size), "medium", inherit, var(--color-text));
+    text-align: left;
+
+    span {
+      display: inline-block;
+    }
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="password"],
+  textarea,
+  select {
+    @include text-setting("main", var(--form-input-font-size), inherit, inherit, var(--color-text));
+    border: 1px solid #d8d8d8;
+    border-radius: vw(5);
+    padding:0.4em 1.1em;
+    width: 100%;
+    @include responsive("pc") {
+      font-size: 16px;
+    }
+  }
+
+  input:focus,
+  textarea:focus {
+    border-color: var(--color-accent-main);
+  }
+
+  textarea {
+    vertical-align: top;
+    height: 14.7em;
+    resize: vertical;
+    @include responsive("pc") {
+      height: 10em;
+    }
+  }
+
+  button {
+    margin-block: 20px;
+    background-color: #fff;
+  }
+}
+// element
+.c-form__main {
+  width: 100%;
+}
+
+.c-form__list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: var(--form-list-gap);
+  justify-content: space-between;
+}
+
+.c-form__item {
+  flex: 1 1 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  position: relative;
+
+  &:nth-child(2), &:nth-child(3), &:nth-child(6), &:nth-child(7) {
+    @include responsive("pc") {
+      flex: 0 1 45%;
+    }
+  }
+
+  &:has(select) {
+    position: relative;
+    &::after {
+      content: "";
+      position: absolute;
+      top: vw(80);
+      right: vw(48);
+      width: vw(24);
+      height:vw(24);
+      border-right: vw(2) solid #d8d8d8;
+      border-bottom: vw(2) solid #d8d8d8;
+      transform: rotate(45deg) translateY(-50%);
+      @include responsive("pc") {
+          top: 3em;
+          right: 1.2em;
+          width: 0.6em;
+          height: 0.6em;
+        }
+    }
+  }
+}
+
+.c-form__item-title {
+  margin-block-end: vw(10);
+}
+
+.c-form__item-required {
+  color: #dd0000;
+  font-size: 1em;
+  margin-left: 0.2em;
+  font-weight: bold;
+}
+
+.c-form__item-desc {
+  display: block;
+  font-size: vw(22);
+  font-weight: 400;
+  margin-block-end: vw(10);
+  @include responsive("pc") {
+    font-size: 12px;
+  }
+}
+
+.c-form__error-message {
+  color: var(--color-primary-pale1);
+  font-size: vw(26);
+  font-weight: 400;
+  line-height: 1.2;
+  display: none;
+  margin-block-start: 0.2em;
+  @include responsive("pc") {
+    font-size: 16px;
+  }
+
+  &.show {
+    display: block;
+  }
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  background: #f7f8fa;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-size: 1em;
+  color: #222;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+
+  &.error {
+    border-color: var(--color-primary);
+  }
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-dark-gray);
+  outline: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #bbb;
+  opacity: 1;
+}
+
+select {
+  color: #333;
+  position: relative;
+}
+
+select option {
+  color: #333;
+}
+
+select option:first-child,
+select option[value=""] {
+  color: #bbb;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.c-button[type="submit"], .c-form__main button[type="submit"] {
+  display: block;
+  width: vw(470);
+  margin: vw(100) auto 0;
+  padding-block: vw(20);
+  background-color: #fa7a10;
+  color: #fff;
+  font-size: vw(40);
+  font-weight: bold;
+  letter-spacing: 0.2em;
+  text-align: center;
+  border: vw(4) solid var(--color-base);
+  border-radius: 100px;
+  box-shadow: 0 vw(7) vw(20) rgb(0 0 0 / 0.17);
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  @include responsive("pc") {
+    font-size: 18px;
+    border-width: 3px;
+    padding-block: 12px;
+    width: 350px;
+    font-weight: 500;
+  }
+}
+
+/*
+* checkbox, radio-button
+*/
+.checkbox {
+  // variables
+  --checkbox-size: 30px;
+  --checkbox-color: #fff;
+  --checkbox-border-color: #999;
+  --checkbox-background: #f0f0f0;
+  --checkbox-checked-color: var(--color-accent-main);
+  --checkbox-checked-background: #ffffff;
+  --checkbox-checked-border-color: var(--color-accent-main);
+  --checkbox-hover-border-color: var(--color-accent-main);
+  --checkbox-transition: 0.3s ease;
+
+  // properties
+  @include text-setting("main", 16px, inherit, inherit, var(--color-text));
+  &:has(:focus-visible) {
+    outline: auto var(--checkbox-border-color);
+    outline-offset: 4px;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (any-hover: hover) {
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+  }
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    position: relative;
+    height: var(--checkbox-size);
+    padding-left: calc(var(--checkbox-size) + 10px);
+    cursor: pointer;
+
+    // チェックボックス
+    &::before {
+      content: "";
+      position: absolute;
+      line-height: 1.2;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: var(--checkbox-size);
+      height: var(--checkbox-size);
+      background-color: var(--checkbox-background);
+      border: 1px solid var(--checkbox-border-color);
+      border-radius: 3px;
+      transition: background var(--checkbox-transition), border-color var(--checkbox-transition);
+    }
+    &:hover::before {
+      border-color: var(--checkbox-hover-border-color);
+    }
+  }
+
+  // チェック時のスタイル
+  input:checked + label {
+    color: var(--color-accent-main);
+
+    &::before {
+      content: "✔";
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--checkbox-checked-background);
+      border-color: var(--checkbox-checked-border-color);
+      color: var(--checkbox-checked-color);
+    }
+  }
+
+  // modifier
+  &[data-type="radio"] {
+    input {
+      & + label {
+        &::before {
+          border-radius: 50%;
+        }
+      }
+
+      &:checked + label {
+        &::before {
+          content: "●";
+        }
+      }
+    }
+  }
+}

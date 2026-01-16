@@ -1,0 +1,20 @@
+/*
+ * c-title.scss
+ */
+// c-titleのスタイルを行う
+@use "../foundation/common" as *;
+
+.c-image {
+  // variables
+  // --m-width: 300px;
+
+  // property
+  max-width: var(--m-width);
+
+  height: auto;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
+}

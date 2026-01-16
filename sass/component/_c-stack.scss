@@ -1,0 +1,19 @@
+/*
+ * stack.scss
+ */
+// stackのスタイルを行う
+@use "../foundation/common" as *;
+
+.c-stack {
+  // variables
+  --m-content-gap: clamp(42px / 2, calc(42px / 2 + ((42 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 42px);
+
+  // property
+  display: block grid;
+  width: 100%;
+  row-gap: var(--m-content-gap);
+
+  // modifier
+}
+
+// element

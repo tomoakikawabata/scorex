@@ -1,0 +1,351 @@
+/*
+ * parts.scss
+ */
+// parts のスタイルを行う
+// 対応中の案件で新しく作ったコンポーネントはここに追記する。
+// 後日振り返り時、必要に応じてファイル化する
+@use "../foundation/common" as *;
+
+/*
+* button
+*/
+.c {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 3px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  position: relative;
+  width: 100%;
+  height: 54px;
+
+  &::after {
+    position: absolute;
+    content: "";
+    background-image: url(../image/button-icon.svg);
+    background-size: 100%;
+    background-repeat: no-repeat;
+    width: 14px;
+    height: 6px;
+    top: calc(50% - 2px);
+    right: 15px;
+  }
+}
+
+/*
+* tag
+*/
+.tag {
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.84px;
+  display: flex;
+  padding: 5px 10px;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--color-accent-main);
+  border-radius: 5px;
+  width: fit-content;
+
+  &::before {
+    content: "";
+    background-image: url(../image/tag-xmark.svg);
+    background-size: 100% 100%;
+    width: 10px;
+    height: 10px;
+  }
+
+  &--small {
+    font-size: 12px;
+    letter-spacing: 0.84px;
+  }
+}
+
+/*
+* accordion
+*/
+/* アコーディオン全体の設定 */
+.accordion {
+  // variables
+  --m-color: var(--color-base);
+  --m-size: clamp(20px / 2, calc(20px / 2 + ((20 / 2) / (var(--fluid-max) - var(--fluid-min))) * (100vw - var(--fluid-min) * 1px)), 20px);
+  --m-transition: 0.4s ease-in-out;
+
+  // property
+  position: relative;
+
+  @include responsive("pc") {
+    --m-size: 12px;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: vw(32);
+    right: vw(36);
+    width: var(--m-size);
+    height: vw(3);
+    background-color: var(--m-color);
+    transition: transform var(--m-transition);
+    transform-origin: center;
+    z-index: 1;
+    transform: rotate(-45deg);
+    @include responsive("pc") {
+      top: 28px;
+      height: 2px;
+      right: 39px;
+    }
+  }
+  &::after {
+    transform: rotate(45deg);
+    right: vw(49);
+    @include responsive("pc") {
+      right: 46px;
+    }
+  }
+
+  &:is(.open)::before {
+    transform: rotate(45deg);
+  }
+  &:is(.open):after {
+    transform: rotate(-45deg);
+  }
+
+  &> :first-child {
+    cursor: pointer;
+  }
+
+  &> :last-child {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--m-transition);
+    padding-block: 0;
+    margin: 0;
+    span {
+      padding-block: var(--m-padding-unit, 20px);
+    }
+    &::before {
+      padding-block: var(--m-padding-unit, 20px);
+    }
+    @include responsive("pc") {
+      &::before {
+        padding-block-start: 18px;
+      }
+    }
+  }
+
+  &.open> :last-child {
+    max-height: vw(200);
+  }
+}
+
+/*
+*
+* sorting
+*/
+.sorting {
+  position: relative;
+  width: 114px;
+
+  &.dashboard-info__top-right {
+    width: 100px;
+
+    .sorting__select {
+      padding: 7px 10px 7px 30px;
+    }
+  }
+
+  &::before {
+    position: absolute;
+    content: "";
+    display: inline-block;
+    background-image: url(../image/parts__icon--sorting.svg);
+    background-size: 100% 100%;
+    width: 15px;
+    height: 15px;
+    top: 7px;
+    left: 10px;
+  }
+
+  // element
+  &__select {
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 5px;
+    width: 100%;
+    height: 29px;
+    padding: 7px 10px 7px 30px;
+
+    color: var(--color-accent-main);
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 15px;
+    letter-spacing: 0.91px;
+    text-align: left;
+
+    border-radius: 43px;
+    background: var(--color-gray1);
+    cursor: pointer;
+  }
+}
+
+/*
+* icons
+*/
+.icons {
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0;
+}
+
+.icon {
+  &::before {
+    display: inline-block;
+    content: "";
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  &--visible {
+
+    // クリックでトグルするアイコン
+    &::before {
+      background-image: url(../image/parts__icon--invisible.svg);
+      width: 1em;
+      height: 1em;
+    }
+
+    &.active::before {
+      background-image: url(../image/parts__icon--visible.svg);
+    }
+  }
+
+  &--open-in-new {
+    // マウスホバーで表示するアイコン
+    position: relative;
+    display: inline;
+
+    &::before {
+      content: none;
+    }
+
+    &::after {
+      content: none;
+      display: inline-block;
+      margin-left: 5px;
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-image: url(../image/parts__icon--open-in-new.svg);
+      width: 1em;
+      height: 1em;
+      position: relative;
+      top: 2px;
+    }
+
+    &:hover::after {
+      content: "";
+    }
+  }
+}
+
+/*
+* textlink
+*/
+.textlink {
+  color: var(--color-accent-main);
+  transition: color 0.3s ease-out;
+
+  &:hover {
+    color: var(--color-black);
+  }
+}
+
+/*
+* form-icon
+*/
+.form-icon {
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+
+  &::after {
+    display: flex;
+    padding: 4px 6px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background-color: var(--color-accent-sub);
+    content: "任意";
+
+    // テキスト
+    color: var(--color-white);
+    text-align: justify;
+    font-size: 0.8em;
+    letter-spacing: 0.1em;
+    line-height: 1;
+  }
+
+  &--required::after {
+    content: "必須";
+    background-color: #f24e1e;
+  }
+}
+
+/*
+* fuchi
+*/
+.fuchi {
+  display: inline-block;
+  font-weight: 900;
+  font-size: 16px;
+  line-height: 1;
+  font-family: "Noto Sans JP";
+  /* 設定値サンプル */
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 0.3em;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.4));
+}
+
+.fuchi svg {
+  width: 100%;
+  height: auto;
+}
+
+.fuchi text {
+  font-weight: inherit;
+  font-size: inherit;
+  font-family: inherit;
+  fill: inherit;
+  stroke: none;
+  text-anchor: start;
+  dominant-baseline: alphabetic;
+  filter: inherit;
+}
+
+.fuchi text.bg {
+  stroke: inherit;
+  stroke-width: inherit;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+
+.parts__text.fuchi {
+  fill: #fff;
+  stroke: blue;
+  width: 240px;
+  filter: none;
+}
+
+// 今回の案件で追加するアニメーションのCSSなど
